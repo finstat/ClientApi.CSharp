@@ -90,7 +90,7 @@ export class BatchRunner extends BaseComponent {
     return `
       <b-card header="${escapeHtml(t('common.parameters'))}">
         <div class="grid grid-2">
-          <b-select id="endpoint"    label="${t('batch.field.endpoint')}"    required${epValueAttr}></b-select>
+          <b-select id="endpoint"    label="${t('batch.field.endpoint')}"    placeholder="${escapeHtml(t('batch.validation.pickEndpoint'))}" required${epValueAttr}></b-select>
           <b-select id="concurrency" label="${t('batch.field.concurrency')}" required${ccValueAttr}></b-select>
         </div>
       </b-card>
