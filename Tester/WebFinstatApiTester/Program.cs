@@ -53,6 +53,27 @@ DevCertificateResolver.UseSettings(
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 
+// PathBase: the public prefix when a proxy publishes the tester under a sub-path (zdrojak.eu: env PathBase=/apitester).
+// index.html's <base href> carries it, so the assets and the relative api/ calls resolve under the prefix; UsePathBase
+// also takes requests that arrive with the prefix still on. Unset = served at the root.
+var pathBase = ("/" + (app.Configuration["PathBase"] ?? "").Trim().Trim('/')).TrimEnd('/');
+if (pathBase.Length > 0)
+{
+    app.UsePathBase(pathBase);
+}
+app.UseRouting();
+Console.WriteLine($"PathBase: {(pathBase.Length > 0 ? pathBase : "<root>")}");
+
+var indexHtml = File.ReadAllText(Path.Combine(app.Environment.WebRootPath, "index.html"))
+    .Replace("<base href=\"/\">", $"<base href=\"{System.Net.WebUtility.HtmlEncode(pathBase)}/\">");
+Task WriteIndex(HttpContext ctx)
+{
+    // no-cache: a stale index.html would point at the bundles of an older image
+    ctx.Response.Headers.CacheControl = "no-cache";
+    ctx.Response.ContentType = "text/html; charset=utf-8";
+    return ctx.Response.WriteAsync(indexHtml);
+}
+
 // Inbound request log — one stdout line per /api/* hit. `docker logs` picks it up.
 // Scoped to /api/ so static assets don't spam. Runs before static files so 404s on
 // unknown /api/* routes are also captured.
@@ -80,7 +101,7 @@ app.Use(async (ctx, next) =>
     }
 });
 
-app.UseDefaultFiles();
+app.Use((ctx, next) => ctx.Request.Path == "/" || ctx.Request.Path == "/index.html" ? WriteIndex(ctx) : next(ctx));
 app.UseStaticFiles();
 
 app.MapGet("/health", async (HealthCheckRunner runner, string? tag, CancellationToken ct) =>
@@ -141,6 +162,7 @@ app.MapCzMonitoringEndpoints();
 app.MapCurlEndpoints();
 app.MapAboutEndpoints();
 
-app.MapFallbackToFile("index.html");
+// a path deep link (/sk/detail/basic) gets the app too; paths with a file extension stay 404
+app.MapFallback("{*path:nonfile}", WriteIndex);
 
 app.Run();

@@ -186,6 +186,7 @@ Containers → Add container:
 | Volume (Bind, read-only) | host `/run/desktop/mnt/host/c/clientWebCertificates/Certs` → container `/app/certs` |
 | Env `Security__DevCertificate__PfxPath` | `/app/certs/apitester.pfx` (certifikát sa volá `apitester`, nie `dev-cert`) |
 | Env `Security__DevCertificate__PfxPassword` | heslo k PFX |
+| Env `PathBase` | `/apitester`, keď proxy publikuje tester pod podcestou (zdrojak.eu:4000/apitester/); bez neho `<base href="/">` posiela assety na koreň domény a stránka je prázdna (404). Pri behu na koreni nenastavovať. |
 
 Alternatíva bez volume: namiesto bindu a `PfxPath` nastav `Security__DevCertificate__PfxBase64` na celý `.pfx` v
 base64 (`[Convert]::ToBase64String([IO.File]::ReadAllBytes("C:\clientWebCertificates\Certs\apitester.pfx"))`,
