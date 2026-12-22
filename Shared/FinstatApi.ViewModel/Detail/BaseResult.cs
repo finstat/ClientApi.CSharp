@@ -39,6 +39,7 @@ namespace FinstatApi
         public BankAccount[] BankAccounts { get; set; }
         public string TaxReliabilityIndex { get; set; }
         public DateTime? SuspendedAsPersonUntil { get; set; }
+        public string PeppolId { get; set; }
 
         public override string ToString()
         {
@@ -54,6 +55,7 @@ namespace FinstatApi
             dataString.AppendLine(string.Format("DIC: {0}", Dic));
             dataString.AppendLine(string.Format("IC DPH: {0}", IcDPH));
             dataString.AppendLine(string.Format("IcDphAdditional: {0}", IcDphAdditional != null ? IcDphAdditional.ToString() : null));
+            dataString.AppendLine(string.Format("PeppolId: {0}", PeppolId));
             dataString.AppendLine(string.Format("RpvsInsert: {0} {1}", RpvsInsert, RpvsUrl));
             dataString.AppendLine(string.Format("SalesCategory: {0}", SalesCategory));
             dataString.AppendLine(string.Format("Register Number: {0}", RegisterNumberText));
