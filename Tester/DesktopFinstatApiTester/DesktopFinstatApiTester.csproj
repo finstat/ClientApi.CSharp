@@ -3,12 +3,12 @@
   <!-- Cross-platform Avalonia desktop tester (was WPF + Fluent.Ribbon). The chrome, tokens and
        dialogs come from Birko.Xaml; only this app's API-calling logic lives here.
 
-       TFM is net8.0 to match Birko.Xaml.* (Avalonia 11.3 targets net6.0/net8.0). The FinStatApi
-       clients are netstandard2.0, so they reference cleanly from here. -->
+       net10.0 + Avalonia 12 to match Birko.Xaml.* (Avalonia majors are not binary compatible). The
+       FinStatApi clients are netstandard2.0, so they reference cleanly from here. -->
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>DesktopFinstatApiTester</RootNamespace>
     <AssemblyName>DesktopFinstatApiTester</AssemblyName>
     <ApplicationIcon>favicon.ico</ApplicationIcon>
@@ -24,14 +24,14 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="11.3.22" />
-    <PackageReference Include="Avalonia.Desktop" Version="11.3.22" />
-    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.22" />
-    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.22" />
+    <PackageReference Include="Avalonia" Version="12.*" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.*" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.*" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.*" />
     <!-- The response list is a DataGrid; Birko restyles it via Controls/DataGridStyles.axaml.
-         Pinned to 11.3.13, the last 11.x DataGrid: a floating version resolves to 12.x, which
-         drags Avalonia 12 in and fails restore with NU1605 against the 11.3 pins above. -->
-    <PackageReference Include="Avalonia.Controls.DataGrid" Version="11.3.13" />
+         Floating on 12.* (like the other Birko.Xaml consumers) so a Birko bump within 12.x cannot
+         become a NU1605 downgrade error; DataGrid has no 12.2.x and resolves 12.1.x. -->
+    <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.*" />
   </ItemGroup>
 
   <ItemGroup>

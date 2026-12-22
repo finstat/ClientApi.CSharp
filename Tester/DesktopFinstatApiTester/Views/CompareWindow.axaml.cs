@@ -110,7 +110,7 @@ namespace DesktopFinstatApiTester.Views
         {
             side.Children.Clear();
             var select = new ComboBox { Width = 180, ItemsSource = Profiles.Select(p => p.Name).ToList() };
-            var port = new TextBox { Width = 90, Watermark = "443" };
+            var port = new TextBox { Width = 90, PlaceholderText = "443" };
             ToolTip.SetTip(port, "Port for this comparison only; empty = 443.");
             var index = Profiles.ToList().FindIndex(p => p.Id == profile.Id);
             select.SelectedIndex = Math.Max(0, index);

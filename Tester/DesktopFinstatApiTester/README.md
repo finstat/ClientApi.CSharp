@@ -4,7 +4,7 @@ Cross-platform desktop tester for the FinStat SK + CZ API clients. Fire any endp
 inspect the deserialized response as an object graph, and read back the curl command that would
 reproduce the call.
 
-Previously WPF + Fluent.Ribbon (Windows-only, `net10.0-windows`). Now **Avalonia 11** on `net8.0`,
+Previously WPF + Fluent.Ribbon (Windows-only, `net10.0-windows`). Now **Avalonia 12** on `net10.0`,
 with all chrome, design tokens and dialogs coming from the **Birko.Xaml** framework — so the same
 code runs on Windows, Linux and macOS.
 
